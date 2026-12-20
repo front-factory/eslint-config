@@ -1,15 +1,30 @@
 import tseslint from 'typescript-eslint';
 
+const files = [
+    '**/*.{ts,tsx,mts,cts}'
+];
+
 const vueFiles = [
     '**/*.vue'
 ];
 
-export const typescript = tseslint.configs.recommended.map(config => ({
-    ...config,
-    files: config.files ?? [
-        '**/*.{ts,tsx,mts,cts}'
+const rules = {
+    '@typescript-eslint/consistent-type-imports': [
+        'error'
     ]
-}));
+};
+
+export const typescript = [
+    ...tseslint.configs.recommended.map(config => ({
+        ...config,
+        files: config.files ?? files
+    })),
+    {
+        name: 'front-factory/typescript',
+        files,
+        rules
+    }
+];
 
 export const vueTypescript = [
     {
@@ -26,6 +41,6 @@ export const vueTypescript = [
                 ]
             }
         },
-        rules: Object.assign({}, ...tseslint.configs.recommended.map(config => config.rules))
+        rules: Object.assign({}, ...tseslint.configs.recommended.map(config => config.rules), rules)
     }
 ];

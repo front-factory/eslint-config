@@ -1,5 +1,6 @@
 import {
     environments,
+    ignores,
     javascript
 } from './src/javascript.js';
 
@@ -30,6 +31,7 @@ export default function frontFactory({ env, typescript = Boolean(typescriptModul
     }
 
     return [
+        ...ignores,
         ...javascript,
         ...environments[env ?? 'universal'],
         ...typescript ? typescriptModule.typescript : [],

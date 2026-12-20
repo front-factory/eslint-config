@@ -2,6 +2,17 @@ import js from '@eslint/js';
 import globals from 'globals';
 import stylistic from '@stylistic/eslint-plugin';
 
+export const ignores = [
+    {
+        name: 'front-factory/ignores',
+        ignores: [
+            '**/dist/',
+            '**/build/',
+            '**/coverage/'
+        ]
+    }
+];
+
 export const javascript = [
     js.configs.recommended,
     {
@@ -11,6 +22,24 @@ export const javascript = [
         },
         rules: {
             'curly': [
+                'error'
+            ],
+            'eqeqeq': [
+                'error'
+            ],
+            'no-throw-literal': [
+                'error'
+            ],
+            'no-var': [
+                'error'
+            ],
+            'object-shorthand': [
+                'error'
+            ],
+            'prefer-const': [
+                'error'
+            ],
+            'prefer-template': [
                 'error'
             ],
             '@stylistic/arrow-parens': [
@@ -23,6 +52,10 @@ export const javascript = [
             '@stylistic/arrow-spacing': [
                 'error'
             ],
+            '@stylistic/block-spacing': [
+                'error',
+                'always'
+            ],
             '@stylistic/brace-style': [
                 'error'
             ],
@@ -32,10 +65,39 @@ export const javascript = [
             '@stylistic/comma-spacing': [
                 'error'
             ],
+            '@stylistic/comma-style': [
+                'error',
+                'last'
+            ],
+            '@stylistic/computed-property-spacing': [
+                'error',
+                'never',
+                {
+                    enforceForClassMembers: true
+                }
+            ],
+            '@stylistic/dot-location': [
+                'error'
+            ],
             '@stylistic/eol-last': [
                 'error'
             ],
+            '@stylistic/generator-star-spacing': [
+                'error',
+                {
+                    before: false,
+                    after: true,
+                    method: {
+                        before: true,
+                        after: false
+                    }
+                }
+            ],
             '@stylistic/indent': [
+                'error',
+                4
+            ],
+            '@stylistic/indent-binary-ops': [
                 'error',
                 4
             ],
@@ -44,6 +106,13 @@ export const javascript = [
             ],
             '@stylistic/keyword-spacing': [
                 'error'
+            ],
+            '@stylistic/lines-between-class-members': [
+                'error',
+                'always',
+                {
+                    exceptAfterSingleLine: true
+                }
             ],
             '@stylistic/list-style': [
                 'error',
@@ -82,7 +151,56 @@ export const javascript = [
                     }
                 }
             ],
+            '@stylistic/max-statements-per-line': [
+                'error'
+            ],
             '@stylistic/member-delimiter-style': [
+                'error'
+            ],
+            '@stylistic/multiline-ternary': [
+                'error',
+                'always-multiline'
+            ],
+            '@stylistic/new-parens': [
+                'error'
+            ],
+            '@stylistic/no-extra-parens': [
+                'error',
+                'functions'
+            ],
+            '@stylistic/no-floating-decimal': [
+                'error'
+            ],
+            '@stylistic/no-mixed-operators': [
+                'error',
+                {
+                    allowSamePrecedence: true,
+                    groups: [
+                        [
+                            '==',
+                            '!=',
+                            '===',
+                            '!==',
+                            '>',
+                            '>=',
+                            '<',
+                            '<='
+                        ],
+                        [
+                            '&&',
+                            '||'
+                        ],
+                        [
+                            'in',
+                            'instanceof'
+                        ]
+                    ]
+                }
+            ],
+            '@stylistic/no-mixed-spaces-and-tabs': [
+                'error'
+            ],
+            '@stylistic/no-multi-spaces': [
                 'error'
             ],
             '@stylistic/no-multiple-empty-lines': [
@@ -93,8 +211,26 @@ export const javascript = [
                     maxBOF: 0
                 }
             ],
+            '@stylistic/no-tabs': [
+                'error'
+            ],
             '@stylistic/no-trailing-spaces': [
                 'error'
+            ],
+            '@stylistic/no-whitespace-before-property': [
+                'error'
+            ],
+            '@stylistic/operator-linebreak': [
+                'error',
+                'before'
+            ],
+            '@stylistic/padded-blocks': [
+                'error',
+                {
+                    blocks: 'never',
+                    classes: 'never',
+                    switches: 'never'
+                }
             ],
             '@stylistic/padding-line-between-statements': [
                 'error',
@@ -260,7 +396,13 @@ export const javascript = [
                 'error',
                 'single'
             ],
+            '@stylistic/rest-spread-spacing': [
+                'error'
+            ],
             '@stylistic/semi': [
+                'error'
+            ],
+            '@stylistic/semi-spacing': [
                 'error'
             ],
             '@stylistic/space-before-blocks': [
@@ -280,6 +422,39 @@ export const javascript = [
             '@stylistic/space-infix-ops': [
                 'error'
             ],
+            '@stylistic/space-unary-ops': [
+                'error'
+            ],
+            '@stylistic/spaced-comment': [
+                'error',
+                'always',
+                {
+                    block: {
+                        balanced: true,
+                        exceptions: [
+                            '*'
+                        ],
+                        markers: [
+                            '!'
+                        ]
+                    },
+                    line: {
+                        exceptions: [
+                            '/',
+                            '#'
+                        ],
+                        markers: [
+                            '/'
+                        ]
+                    }
+                }
+            ],
+            '@stylistic/template-tag-spacing': [
+                'error'
+            ],
+            '@stylistic/template-curly-spacing': [
+                'error'
+            ],
             '@stylistic/type-annotation-spacing': [
                 'error'
             ],
@@ -288,6 +463,20 @@ export const javascript = [
             ],
             '@stylistic/type-named-tuple-spacing': [
                 'error'
+            ],
+            '@stylistic/wrap-iife': [
+                'error',
+                'any',
+                {
+                    functionPrototypeMethods: true
+                }
+            ],
+            '@stylistic/yield-star-spacing': [
+                'error',
+                {
+                    after: true,
+                    before: false
+                }
             ]
         }
     },
