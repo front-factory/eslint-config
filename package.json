@@ -1,6 +1,6 @@
 {
     "name": "@front-factory/eslint-config",
-    "version": "3.0.0",
+    "version": "4.0.0",
     "description": "One ESLint config for JavaScript, TypeScript and Vue: best practices and a consistent, auto-fixable code style.",
     "type": "module",
     "scripts": {

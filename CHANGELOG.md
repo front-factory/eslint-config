@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.0.0](https://github.com/front-factory/eslint-config/compare/v3.0.0...v4.0.0) (2026-12-20)
+
+### ⚠ BREAKING CHANGES
+
+* the package exports a frontFactory() function: use
+  `extends: [frontFactory()]` instead of the default config array. New style rules
+  (spacing, quoting, end of file, one item per line, blank lines around multiline
+  statements) report errors on code that passed before. To lint TypeScript, install
+  `typescript` and `typescript-eslint`.
+
+### Features
+
+* complete the code style, add best practices and ignore build folders ([4c7d73d](https://github.com/front-factory/eslint-config/commit/4c7d73dc6c8271f9945ca45a2e78fad109428772))
+* lint JavaScript, TypeScript and Vue with a single frontFactory() config ([cf0af45](https://github.com/front-factory/eslint-config/commit/cf0af45e509e297449e51f993d9a077213eb42b3))
+* **vue:** require spaces inside object braces in templates ([58127a2](https://github.com/front-factory/eslint-config/commit/58127a24fb16e474389604f4d11a118698a10a07))
+
+### Bug Fixes
+
+* **deps:** apply npm audit fix ([5d2fb96](https://github.com/front-factory/eslint-config/commit/5d2fb965834f4a763fb56c55cf4b36ed4d4d4ee2))
+
+### Dependencies
+
+* **deps:** bump globals to 17.15.0 ([2e9c3a4](https://github.com/front-factory/eslint-config/commit/2e9c3a4a8206d87c1742f0ae238ff4ebb77dfa6a))
+
 ## [3.0.0](https://github.com/front-factory/eslint-config/compare/v2.5.0...v3.0.0) (2026-09-16)
 
 ### ⚠ BREAKING CHANGES
