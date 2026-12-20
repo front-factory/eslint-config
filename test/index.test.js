@@ -274,3 +274,37 @@ test('ignores build and coverage folders', async () => {
 
     assert.ok(!await eslint.isPathIgnored('src/distance.js'));
 });
+
+test('requires spaces inside the curly braces of objects in Vue templates', async () => {
+    const cases = {
+        ':class="{active: on}"': 2,
+        ':class="{ active: on}"': 1,
+        ':class="{ active: on }"': 0,
+        ':class="{}"': 0,
+        ':class="{\n        active: on\n    }"': 0,
+        'v-for="{id} in items" :key="id"': 2
+    };
+
+    const warn = console.warn;
+    const warnings = [];
+
+    console.warn = message => warnings.push(message);
+
+    try {
+        for (const attributes of Object.keys(cases)) {
+            const code = `<script setup>\nconst on = true;\nconst items = [];\n</script>\n\n<template>\n    <p ${attributes}>\n        Text\n    </p>\n</template>\n`;
+
+            const messages = await lint(code, frontFactory({
+                vue: true
+            }), 'MyText.vue');
+
+            const reported = messages.filter(message => message.ruleId === 'front-factory/vue-object-curly-spacing');
+
+            assert.equal(reported.length, cases[attributes], attributes);
+        }
+    } finally {
+        console.warn = warn;
+    }
+
+    assert.deepEqual(warnings, []);
+});

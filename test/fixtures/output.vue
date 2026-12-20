@@ -58,7 +58,7 @@ onMounted(() => {
 <template>
     <section
         class="user-list"
-        :class="{'is-loading': loading, 'has-selection': selected !== null}"
+        :class="{ 'is-loading': loading, 'has-selection': selected !== null }"
     >
         <header><h2>{{ title }}</h2><span class="count">{{ filtered.length }} users</span></header>
         <input
@@ -80,7 +80,7 @@ onMounted(() => {
             <li
                 v-for="user in visible"
                 :key="user.id"
-                :class="['user', {active: selected?.id === user.id}]"
+                :class="['user', { active: selected?.id === user.id }]"
                 @click="select(user)"
             >
                 <slot
