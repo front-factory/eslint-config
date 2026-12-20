@@ -8,7 +8,7 @@
 > One ESLint config for JavaScript, TypeScript and Vue: recommended rules and a consistent code style, auto-fixable.
 
 - **Zero config**: one function, TypeScript and Vue are detected automatically.
-- **Lint and format**: [`@eslint/js`](https://www.npmjs.com/package/@eslint/js) recommended rules and a code style powered by [ESLint Stylistic](https://eslint.style). No Prettier needed.
+- **Lint and format**: [`@eslint/js`](https://www.npmjs.com/package/@eslint/js) recommended rules, best practices (`eqeqeq`, `prefer-const`, `import type`…) and a complete code style powered by [ESLint Stylistic](https://eslint.style). No Prettier needed.
 - **JavaScript, JSX, TypeScript and Vue 3** in a single config.
 - **Flat config** for ESLint 10, typed options.
 
@@ -48,7 +48,7 @@ Add the scripts to `package.json`:
 
 | Files                                      | Rules                                                                                                        | Enabled                                                   |
 |--------------------------------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
-| `.js` `.mjs` `.cjs` `.jsx`                 | [`@eslint/js`](https://www.npmjs.com/package/@eslint/js) recommended, code style                             | Always                                                    |
+| `.js` `.mjs` `.cjs` `.jsx`                 | [`@eslint/js`](https://www.npmjs.com/package/@eslint/js) recommended, best practices, code style             | Always                                                    |
 | `.ts` `.tsx` `.mts` `.cts`                 | [`typescript-eslint`](https://typescript-eslint.io) recommended                                              | When `typescript` and `typescript-eslint` are installed   |
 | `.vue`                                     | [`eslint-plugin-vue`](https://eslint.vuejs.org) recommended for Vue 3, `<script lang="ts">` with TypeScript  | When `vue` is installed                                   |
 
@@ -62,6 +62,8 @@ npm install -D typescript typescript-eslint
 
 > [!NOTE]
 > `typescript-eslint` supports TypeScript `>=4.8.4 <6.1.0`.
+
+`dist`, `build` and `coverage` folders are ignored.
 
 ## Options
 
