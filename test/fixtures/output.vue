@@ -58,7 +58,7 @@ onMounted(() => {
 <template>
     <section
         class="user-list"
-        :class="{'is-loading':loading, 'has-selection': selected!==null}"
+        :class="{'is-loading': loading, 'has-selection': selected !== null}"
     >
         <header><h2>{{ title }}</h2><span class="count">{{ filtered.length }} users</span></header>
         <input
@@ -71,7 +71,7 @@ onMounted(() => {
             Loading…
         </p>
         <p
-            v-else-if="filtered.length===0"
+            v-else-if="filtered.length === 0"
             class="empty"
         >
             No user found for "{{ search }}"
@@ -80,7 +80,7 @@ onMounted(() => {
             <li
                 v-for="user in visible"
                 :key="user.id"
-                :class="['user', {active: selected?.id===user.id}]"
+                :class="['user', {active: selected?.id === user.id}]"
                 @click="select(user)"
             >
                 <slot
@@ -94,7 +94,7 @@ onMounted(() => {
         <footer>
             <button
                 type="button"
-                :disabled="page<=1"
+                :disabled="page <= 1"
                 @click="page--"
             >
                 Previous
@@ -102,7 +102,7 @@ onMounted(() => {
             <span>{{ page }} / {{ pages }}</span>
             <button
                 type="button"
-                :disabled="page>=pages"
+                :disabled="page >= pages"
                 @click="page++"
             >
                 Next

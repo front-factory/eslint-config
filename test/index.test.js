@@ -222,3 +222,55 @@ test('defines browser and Node.js globals without env', async () => {
 
     assert.deepEqual(await undefinedNames(code, frontFactory()), []);
 });
+
+test('reports the same quality rules in JavaScript and TypeScript', async () => {
+    const code = 'var a = 1;\nlet b = 2;\n\nexport const c = {\n    a: a,\n    b: \'b\' + b,\n    d: a == b\n};\n';
+
+    for (const filePath of [
+        'file.js',
+        'file.ts'
+    ]) {
+        const rules = new Set((await lint(code, frontFactory({
+            typescript: true
+        }), filePath)).map(message => message.ruleId));
+
+        for (const rule of [
+            'eqeqeq',
+            'no-var',
+            'object-shorthand',
+            'prefer-const',
+            'prefer-template'
+        ]) {
+            assert.ok(rules.has(rule), `Expected ${rule} to be reported in ${filePath}`);
+        }
+    }
+});
+
+test('reports Vue rules as errors', () => {
+    for (const block of frontFactory({
+        vue: true
+    })) {
+        for (const ruleId of Object.keys(block.rules ?? {})) {
+            if (ruleId.startsWith('vue/')) {
+                assert.notEqual([
+                    block.rules[ruleId]
+                ].flat()[0], 'warn', ruleId);
+            }
+        }
+    }
+});
+
+test('ignores build and coverage folders', async () => {
+    const eslint = createESLint(frontFactory());
+
+    for (const file of [
+        'dist/file.js',
+        'build/file.js',
+        'coverage/file.js',
+        'packages/app/dist/file.js'
+    ]) {
+        assert.ok(await eslint.isPathIgnored(file), file);
+    }
+
+    assert.ok(!await eslint.isPathIgnored('src/distance.js'));
+});

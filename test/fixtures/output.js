@@ -40,7 +40,7 @@ const DEFAULTS = {
 let counter = 0;
 
 const pattern = /^[a-z]+\.(js|ts)$/i;
-const message = `Root is ${ ROOT } and counter is ${counter + 1}`;
+const message = `Root is ${ROOT} and counter is ${counter + 1}`;
 
 /* ---------------------------------------- Functions ---------------------------------------- */
 
@@ -91,8 +91,14 @@ function classify(file) {
     }
 }
 
+export function* range(start, end) {
+    for (let value = start; value < end; value++) {
+        yield value;
+    }
+}
+
 async function retry(task, retries = 3) {
-    for (let attempt = 0;attempt < retries;attempt++) {
+    for (let attempt = 0; attempt < retries; attempt++) {
         try {
             return await task();
         } catch (error) {
@@ -196,7 +202,8 @@ export default function main(argv = process.argv.slice(2)) {
     let index = 0;
 
     while (index < argv.length) {
-        watcher.add(argv[index]); index++;
+        watcher.add(argv[index]);
+        index++;
     }
 
     const first = argv[0]?.trim() ?? 'none', last = argv.at(-1) || 'none';
