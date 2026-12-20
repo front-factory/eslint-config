@@ -246,6 +246,15 @@ test('reports the same quality rules in JavaScript and TypeScript', async () => 
     }
 });
 
+test('allows loose equality only against null', async () => {
+    const code = 'export function check(a, b) {\n    return a != null && a == b;\n}\n';
+    const messages = await lint(code, frontFactory(), 'file.js');
+
+    assert.deepEqual(messages.map(({ ruleId, column }) => `${ruleId}:${column}`), [
+        'eqeqeq:27'
+    ]);
+});
+
 test('reports Vue rules as errors', () => {
     for (const block of frontFactory({
         vue: true

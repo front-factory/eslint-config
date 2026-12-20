@@ -64,7 +64,11 @@ export const vue = [
                 'error'
             ],
             'vue/eqeqeq': [
-                'error'
+                'error',
+                'always',
+                {
+                    null: 'ignore'
+                }
             ],
             'vue/html-indent': [
                 'error',

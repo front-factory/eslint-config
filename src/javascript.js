@@ -25,7 +25,11 @@ export const javascript = [
                 'error'
             ],
             'eqeqeq': [
-                'error'
+                'error',
+                'always',
+                {
+                    null: 'ignore'
+                }
             ],
             'no-throw-literal': [
                 'error'
