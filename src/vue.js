@@ -1,4 +1,5 @@
 import pluginVue from 'eslint-plugin-vue';
+import vueObjectCurlySpacing from './rules/vue-object-curly-spacing.js';
 
 const files = [
     '**/*.vue'
@@ -36,7 +37,20 @@ export const vue = [
     {
         name: 'front-factory/vue',
         files,
+        plugins: {
+            'front-factory': {
+                meta: {
+                    name: '@front-factory/eslint-config'
+                },
+                rules: {
+                    'vue-object-curly-spacing': vueObjectCurlySpacing
+                }
+            }
+        },
         rules: {
+            'front-factory/vue-object-curly-spacing': [
+                'error'
+            ],
             'vue/arrow-spacing': [
                 'error'
             ],
