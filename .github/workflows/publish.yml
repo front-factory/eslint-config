@@ -8,11 +8,38 @@ on:
 
 permissions:
   contents: read
-  actions: read
-  checks: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [ 22, 24, 26 ]
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci --no-audit
+        env:
+          HUSKY: 0
+
+      - name: Lint
+        run: npm run lint:check
+
+      - name: Test
+        run: npm test
+
+      - name: Test Types
+        run: npm run test:types
+
   publish:
+    needs: check
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main') }}
 
