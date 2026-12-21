@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.0](https://github.com/front-factory/eslint-config/compare/v4.0.0...v4.1.0) (2026-12-21)
+
+### Features
+
+* allow loose equality against null ([a4825d4](https://github.com/front-factory/eslint-config/commit/a4825d4675ee7a51a776654aca04b4101407e8e7))
+
 ## [4.0.0](https://github.com/front-factory/eslint-config/compare/v3.0.0...v4.0.0) (2026-12-20)
 
 ### ⚠ BREAKING CHANGES
